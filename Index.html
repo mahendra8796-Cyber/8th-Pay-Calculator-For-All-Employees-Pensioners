@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="8th Pay Commission Salary Calculator 2026. Compare 7th CPC vs 8th CPC Salary, Pension, and Arrears.">
+    <title>8th Pay Commission Salary Calculator (2026)</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #2980b9;
+            --success: #27ae60;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --border-color: #ddd;
+            --ad-bg: #fff8e1;
+            --ad-border: #f39c12;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* Form Elements */
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent);
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #1f6391;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Comparison Table Styles */
+        .comparison-section {
+            display: none;
+            margin-top: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #fff;
+        }
+
+        .comp-header {
+            display: flex;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 15px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .comp-row {
+            display: flex;
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+
+        .comp-row:last-child {
+            border-bottom: none;
+        }
+
+        .col-label { flex: 2; font-weight: 600; color: #555; }
+        .col-old { flex: 1.5; text-align: right; color: #7f8c8d; font-size: 0.95em; }
+        .col-new { flex: 1.5; text-align: right; color: var(--primary); font-weight: bold; }
+
+        .highlight-row {
+            background-color: #e8f6f3;
+            border-top: 2px solid var(--success);
+        }
+
+        .increase-badge {
+            display: block;
+            text-align: center;
+            background-color: var(--success);
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        /* Ad / Affiliate Section */
+        .ad-container {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: var(--ad-bg);
+            border: 2px dashed var(--ad-border);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .ad-heading {
+            color: #d35400;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: block;
+            font-size: 18px;
+        }
+
+        .promo-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            background-color: #e67e22;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: opacity 0.3s;
+        }
+
+        .promo-btn:hover { opacity: 0.9; }
+        
+        .affiliate-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #2980b9;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .footer {
+            font-size: 12px;
+            color: #999;
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>8th Pay Salary Calculator</h1>
+    <p class="subtitle">Compare 7th CPC (Current) vs 8th CPC (Projected)</p>
+
+    <!-- INPUTS -->
+    <div class="input-group">
+        <label for="empType">Employee Category</label>
+        <select id="empType" onchange="toggleInputs()">
+            <option value="emp">Government Employee</option>
+            <option value="pen">Pensioner</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label for="basicPay">Current Basic Pay / Pension (7th CPC) ₹</label>
+        <input type="number" id="basicPay" placeholder="e.g. 35400, 47600" required>
+    </div>
+
+    <div class="input-group">
+        <label for="fitment">Fitment Factor Projection</label>
+        <select id="fitment">
+            <option value="1.92">1.92 (Conservative / Grade Pay Focus)</option>
+            <option value="2.57">2.57 (7th CPC Baseline)</option>
+            <option value="2.86">2.86 (High Projection)</option>
+        </select>
+    </div>
+
+    <!-- Employee Specific Inputs -->
+    <div id="employeeInputs">
+        <div class="input-group">
+            <label for="cityClass">HRA City Category</label>
+            <select id="cityClass">
+                <option value="X">X Class (Old 24% | New 30%)</option>
+                <option value="Y">Y Class (Old 16% | New 20%)</option>
+                <option value="Z">Z Class (Old 8% | New 10%)</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="tpta">Transport Allowance (TPTA Base)</label>
+            <select id="tpta">
+                <option value="7200">Level 9+ / Major Cities (₹7,200)</option>
+                <option value="3600">Standard (₹3,600)</option>
+                <option value="1800">Lower (₹1,800)</option>
+            </select>
+        </div>
+        
+        <div class="input-group">
+            <label for="deductionType">Provident Fund Type</label>
+            <select id="deductionType" onchange="toggleGPF()">
+                <option value="nps">NPS (10% Auto)</option>
+                <option value="gpf">GPF (Manual)</option>
+            </select>
+        </div>
+
+        <div class="input-group hidden" id="gpfInput">
+            <label for="gpfVal">GPF Contribution Amount ₹</label>
+            <input type="number" id="gpfVal" placeholder="Enter GPF Deduction">
+        </div>
+    </div>
+
+    <button onclick="calculateSalary()">Compare Salary</button>
+
+    <!-- COMPARISON RESULTS -->
+    <div class="comparison-section" id="results">
+        <div class="comp-header">
+            <div class="col-label">Component</div>
+            <div class="col-old">7th CPC (Now)</div>
+            <div class="col-new">8th CPC (New)</div>
+        </div>
+
+        <div class="comp-row">
+            <div class="col-label">Basic Pay</div>
+            <div class="col-old" id="oldBasic">₹0</div>
+            <div class="col-new" id="newBasic">₹0</div>
+        </div>
+
+        <div class="comp-row">
+            <div class="col-label">DA (53% vs 0%)</div>
+            <div class="col-old" id="oldDA">₹0</div>
+            <div class="col-new" id="newDA">₹0</div>
+        </div>
+
+        <div id="allowanceRows">
+            <div class="comp-row">
+                <div class="col-label">HRA</div>
+                <div class="col-old" id="oldHRA">₹0</div>
+                <div class="col-new" id="newHRA">₹0</div>
+            </div>
+            <div class="comp-row">
+                <div class="col-label">Transport Allow. (TA)</div>
+                <div class="col-old" id="oldTA">₹0</div>
+                <div class="col-new" id="newTA">₹0</div>
+            </div>
+        </div>
+
+        <div class="comp-row">
+            <div class="col-label">Medical Allow.</div>
+            <div class="col-old" id="medOld">₹1,000</div>
+            <div class="col-new" id="medNew">₹1,000</div>
+        </div>
+
+        <div class="comp-row highlight-row">
+            <div class="col-label">Gross Salary</div>
+            <div class="col-old" id="oldGross">₹0</div>
+            <div class="col-new" id="newGross">₹0</div>
+        </div>
+        
+        <!-- Deductions & Net -->
+        <div class="comp-row" style="background-color: #fff0f0; font-size: 0.9em;">
+            <div class="col-label">Total Deductions (Fund+PT)</div>
+            <div class="col-old" id="oldDed">₹0</div>
+            <div class="col-new" id="newDed">₹0</div>
+        </div>
+        
+        <div class="comp-row" style="font-weight:800; color: var(--success);">
+            <div class="col-label">Net In-Hand</div>
+            <div class="col-old" id="oldNet">₹0</div>
+            <div class="col-new" id="newNet">₹0</div>
+        </div>
+    </div>
+
+    <div class="increase-badge" id="increaseBadge" style="display:none;">
+        🎉 Estimated Monthly Increase: <span id="increaseVal">₹0</span>
+    </div>
+
+    <!-- ADVERTISEMENT & AFFILIATE SECTION -->
+    <div class="ad-container">
+        <span class="ad-heading">📚 Recommended Resources</span>
+        
+        <!-- Replace YOUR_BOOK_LINK_HERE with your specific URL -->
+        <a href="YOUR_BOOK_LINK_HERE" class="promo-btn" target="_blank">
+            📘 Download Guide: Financial Planning for Govt Employees
+        </a>
+
+        <!-- Replace YOUR_WEBSITE_LINK_HERE with your specific URL -->
+        <a href="YOUR_WEBSITE_LINK_HERE" class="promo-btn" style="background-color: #34495e;" target="_blank">
+            🌐 Visit Official Website for Latest Updates
+        </a>
+
+        <!-- Replace YOUR_AFFILIATE_LINK_HERE with your specific URL -->
+        <a href="YOUR_AFFILIATE_LINK_HERE" class="affiliate-link" target="_blank">
+            📈 Open Demat Account (Zero Brokerage) - Click Here
+        </a>
+    </div>
+
+    <div class="footer">
+        <p><strong>Logic Sources:</strong> Fitment 1.92-2.86, HRA Slabs (24/16/8 vs 30/20/10), Medical ₹1000 (Gujarat GR). 
+        <br>Note: This is an estimation based on projected 8th CPC trends.</p>
+    </div>
+</div>
+
+<script>
+    function toggleInputs() {
+        const type = document.getElementById('empType').value;
+        const empDiv = document.getElementById('employeeInputs');
+        if (type === 'pen') {
+            empDiv.classList.add('hidden');
+        } else {
+            empDiv.classList.remove('hidden');
+        }
+    }
+
+    function toggleGPF() {
+        const type = document.getElementById('deductionType').value;
+        const gpfDiv = document.getElementById('gpfInput');
+        if (type === 'gpf') {
+            gpfDiv.classList.remove('hidden');
+        } else {
+            gpfDiv.classList.add('hidden');
+        }
+    }
+
+    function calculateSalary() {
+        // 1. Inputs
+        const basic = parseFloat(document.getElementById('basicPay').value);
+        const fitment = parseFloat(document.getElementById('fitment').value);
+        const type = document.getElementById('empType').value;
+
+        if (isNaN(basic) || basic <= 0) {
+            alert("Please enter a valid Basic Pay.");
+            return;
+        }
+
+        // --- 7th CPC (Current) Calculation ---
+        // Assumption: DA is 53% (Current Trend)
+        const daRateOld = 0.53;
+        const daOld = Math.round(basic * daRateOld);
+        const med = 1000; // Fixed
+
+        let hraOld = 0;
+        let taOld = 0;
+        let pt = 0;
+
+        // --- 8th CPC (New) Calculation ---
+        const basicNew = Math.round(basic * fitment);
+        const daRateNew = 0; // Reset
+        const daNew = 0;
+
+        let hraNew = 0;
+        let taNew = 0;
+
+        if (type === 'emp') {
+            const city = document.getElementById('cityClass').value;
+            const tptaBase = parseFloat(document.getElementById('tpta').value);
+            pt = 200; // Professional Tax
+
+            // Old HRA (Based on 24/16/8 slab for 7th CPC base)
+            // But since DA > 50%, 7th CPC rules say HRA is 30/20/10.
+            // Calculator requested "8,16,24 slab" vs "Revised".
+            // To show the *Comparison*, we usually compare effective current vs effective new.
+            // Effective Current (DA 53%) uses 30/20/10 or 27/18/9 depending on specific orders.
+            // For this logic, we will use the standard 7th CPC base (24/16/8) escalated by DA logic if implemented, 
+            // OR strictly 24/16/8 to show the jump. 
+            // Let's use 24/16/8 for "Old" to clearly show the 8th pay slab difference asked by user.
+            
+            let oldHraPct = 0.24;
+            if(city === 'Y') oldHraPct = 0.16;
+            if(city === 'Z') oldHraPct = 0.08;
+            hraOld = Math.round(basic * oldHraPct);
+
+            // Old TA: TPTA + DA on TPTA
+            taOld = Math.round(tptaBase * (1 + daRateOld));
+
+            // New HRA (8th CPC Projected: 30/20/10)
+            let newHraPct = 0.30;
+            if(city === 'Y') newHraPct = 0.20;
+            if(city === 'Z') newHraPct = 0.10;
+            hraNew = Math.round(basicNew * newHraPct);
+
+            // New TA (Base TPTA, DA is 0)
+            taNew = tptaBase; 
+        }
+
+        const grossOld = basic + daOld + hraOld + taOld + med;
+        const grossNew = basicNew + daNew + hraNew + taNew + med;
+
+        // --- Deductions ---
+        // Old Deduction (Based on Current Basic)
+        let dedOld = 0;
+        // New Deduction (Based on New Basic)
+        let dedNew = 0;
+
+        const dedType = document.getElementById('deductionType').value;
+        if(type === 'emp') {
+            if(dedType === 'nps') {
+                dedOld = Math.round((basic + daOld) * 0.10) + pt;
+                dedNew = Math.round((basicNew + daNew) * 0.10) + pt;
+            } else {
+                // GPF manual
+                const gpfVal = parseFloat(document.getElementById('gpfVal').value) || 0;
+                dedOld = gpfVal + pt;
+                dedNew = gpfVal + pt; // Assume GPF contribution stays same unless changed manually
+            }
+        }
+
+        const netOld = grossOld - dedOld;
+        const netNew = grossNew - dedNew;
+        const increase = netNew - netOld;
+
+        // --- Output ---
+        const fmt = (n) => "₹" + n.toLocaleString('en-IN');
+
+        document.getElementById('oldBasic').innerText = fmt(basic);
+        document.getElementById('newBasic').innerText = fmt(basicNew);
+        
+        document.getElementById('oldDA').innerText = fmt(daOld);
+        document.getElementById('newDA').innerText = fmt(daNew);
+
+        // Allowances
+        if (type === 'pen') {
+            document.getElementById('allowanceRows').style.display = 'none';
+        } else {
+            document.getElementById('allowanceRows').style.display = 'block';
+            document.getElementById('oldHRA').innerText = fmt(hraOld);
+            document.getElementById('newHRA').innerText = fmt(hraNew);
+            document.getElementById('oldTA').innerText = fmt(taOld);
+            document.getElementById('newTA').innerText = fmt(taNew);
+        }
+
+        document.getElementById('oldGross').innerText = fmt(grossOld);
+        document.getElementById('newGross').innerText = fmt(grossNew);
+
+        document.getElementById('oldDed').innerText = "- " + fmt(dedOld);
+        document.getElementById('newDed').innerText = "- " + fmt(dedNew);
+
+        document.getElementById('oldNet').innerText = fmt(netOld);
+        document.getElementById('newNet').innerText = fmt(netNew);
+
+        document.getElementById('increaseVal').innerText = fmt(increase);
+
+        // Show Results
+        document.getElementById('results').style.display = 'block';
+        document.getElementById('increaseBadge').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
+```
